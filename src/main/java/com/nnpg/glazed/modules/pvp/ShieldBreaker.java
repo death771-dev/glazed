@@ -9,7 +9,7 @@ import com.nnpg.glazed.GlazedAddon;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.AxeItem;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.EntityHitResult;
@@ -204,7 +204,7 @@ public class ShieldBreaker extends Module {
                 if (!autoBreak.get() && isAttacking) {
                     originalSlot = com.nnpg.glazed.utils.InventoryUtils.getSelectedSlot(mc.player.getInventory());
 
-                    FindItemResult axeResult = InvUtils.findInHotbar(itemStack -> itemStack.getItem() instanceof AxeItem);
+                    FindItemResult axeResult = InvUtils.findInHotbar(itemStack -> itemStack.is(ItemTags.AXES));
                     
                     if (!axeResult.found()) {
                         if (chatInfo.get()) error("No axe found in hotbar!");
