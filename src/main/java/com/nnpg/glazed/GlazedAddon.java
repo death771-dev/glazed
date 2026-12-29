@@ -28,7 +28,7 @@ public class GlazedAddon extends MeteorAddon {
     public static final String VERSION = resolveVersion();
 
     // change this when porting to a new mc version
-    public static final String VERSION_CHECK_URL = "https://glazedclient.com/versions/normal26.2.txt";
+    public static final String VERSION_CHECK_URL = "https://glazedclient.com/versions/normal26.3.txt";
 
     @Override
     public void onInitialize() {
@@ -149,7 +149,7 @@ public class GlazedAddon extends MeteorAddon {
         return FabricLoader.getInstance().getModContainer("glazed")
             .map(container -> container.getMetadata().getVersion().getFriendlyString())
             .map(full -> {
-                // mod_version looks like "1.21.11-n-17", we just want the 17
+                // mod_version looks like "26.3-n-17.2", we just want the addon version suffix
                 int marker = full.lastIndexOf("-n-");
                 return marker >= 0 ? full.substring(marker + 3) : full;
             })
