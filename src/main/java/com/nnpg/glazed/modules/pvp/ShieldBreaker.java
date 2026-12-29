@@ -215,7 +215,7 @@ public class ShieldBreaker extends Module {
                     
                     InvUtils.swap(axeResult.slot(), false);
                     mc.gameMode.attack(mc.player, player);
-                    mc.player.swing(InteractionHand.MAIN_HAND);
+                    meteordevelopment.meteorclient.utils.player.SwingMode.Both.attackSwing(InteractionHand.MAIN_HAND);
                     
                     tickCounter = 0;
                     state = ShieldBreakerState.BREAKING;
@@ -225,7 +225,7 @@ public class ShieldBreaker extends Module {
                         originalSlot = com.nnpg.glazed.utils.InventoryUtils.getSelectedSlot(mc.player.getInventory());
                     }
                     
-                    FindItemResult axeResult = InvUtils.findInHotbar(itemStack -> itemStack.getItem() instanceof AxeItem);
+                    FindItemResult axeResult = InvUtils.findInHotbar(itemStack -> itemStack.is(ItemTags.AXES));
                     
                     if (!axeResult.found()) {
                         if (chatInfo.get()) error("No axe found in hotbar!");
