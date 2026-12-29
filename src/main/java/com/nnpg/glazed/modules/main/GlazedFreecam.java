@@ -20,7 +20,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3d;
-import org.lwjgl.glfw.GLFW;
+import meteordevelopment.meteorclient.utils.misc.input.Input;
 
 public class GlazedFreecam extends Module {
     private final SettingGroup sgGeneral = settings.getDefaultGroup();
@@ -271,7 +271,7 @@ public class GlazedFreecam extends Module {
     }
 
     private void pollMovementKeys() {
-        boolean active = mc.gui.screen() == null && !isKeyPressed(GLFW.GLFW_KEY_F3);
+        boolean active = mc.gui.screen() == null && !isKeyPressed(InputConstants.KEY_F3);
 
         isMovingForward = active && isBoundDown(mc.options.keyUp);
         isMovingBackward = active && isBoundDown(mc.options.keyDown);
@@ -288,18 +288,14 @@ public class GlazedFreecam extends Module {
             InputConstants.Key key = InputConstants.getKey(bind.saveString());
             if (key == null || key.equals(InputConstants.UNKNOWN)) return false;
 
-            long window = mc.getWindow().handle();
-            if (key.getType() == InputConstants.Type.MOUSE) {
-                return GLFW.glfwGetMouseButton(window, key.getValue()) == GLFW.GLFW_PRESS;
-            }
-            return GLFW.glfwGetKey(window, key.getValue()) == GLFW.GLFW_PRESS;
+            return Input.isPressed(bind);
         } catch (Throwable ignored) {
             return false;
         }
     }
 
     private boolean isKeyPressed(int key) {
-        return mc.getWindow() != null && GLFW.glfwGetKey(mc.getWindow().handle(), key) == GLFW.GLFW_PRESS;
+        return Input.isKeyPressed(key);
     }
 
     private void reloadChunks() {
