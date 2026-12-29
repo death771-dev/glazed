@@ -265,7 +265,7 @@ public class AntiVanish extends Module {
 
                 String itemPath = "";
                 if (mc.player != null && useOn.hand() != null) {
-                    Identifier itemId = BuiltInRegistries.ITEM.getKey(mc.player.getItemInHand(useOn.getHand()).getItem());
+                    Identifier itemId = BuiltInRegistries.ITEM.getKey(mc.player.getItemInHand(useOn.hand()).getItem());
                     itemPath = AntiVanishHeuristics.path(itemId == null ? "" : itemId.toString());
                 }
 
