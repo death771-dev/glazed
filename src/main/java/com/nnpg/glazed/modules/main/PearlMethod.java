@@ -96,7 +96,7 @@ public class PearlMethod extends Module {
                     return;
                 }
 
-                this.mc.player.swing(InteractionHand.MAIN_HAND);
+                this.meteordevelopment.meteorclient.utils.player.SwingMode.Both.attackSwing(InteractionHand.MAIN_HAND);
                 this.startStep(Step.WAIT_RTP);
                 break;
 
