@@ -8,7 +8,7 @@ import meteordevelopment.orbit.EventHandler;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.Items;
 import meteordevelopment.meteorclient.utils.misc.Keybind;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 
 public class KeyPearl extends Module {
     private final SettingGroup sgGeneral = settings.getDefaultGroup();
@@ -16,7 +16,7 @@ public class KeyPearl extends Module {
     private final Setting<Keybind> activateKey = sgGeneral.add(new KeybindSetting.Builder()
         .name("activate-key")
         .description("The key to throw the pearl.")
-        .defaultValue(Keybind.fromKey(GLFW.GLFW_KEY_G))
+        .defaultValue(Keybind.fromKey(InputConstants.KEY_G))
         .build()
     );
 
