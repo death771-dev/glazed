@@ -8,7 +8,8 @@ import meteordevelopment.meteorclient.gui.widgets.pressable.WButton;
 import meteordevelopment.meteorclient.utils.network.Http;
 import meteordevelopment.meteorclient.utils.network.MeteorExecutor;
 import net.minecraft.client.Minecraft;
-import net.minecraft.util.Util;
+import com.mojang.blaze3d.platform.Blaze3D;
+import java.net.URI;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -139,10 +140,10 @@ public class MyScreen extends WindowScreen {
         WHorizontalList buttonsContainer = add(theme.horizontalList()).expandX().widget();
 
         WButton githubButton = buttonsContainer.add(theme.button("GitHub")).expandX().widget();
-        githubButton.action = () -> Util.getPlatform().openUri("https://github.com/realnnpg/glazed");
+        githubButton.action = () -> Blaze3D.openUri(URI.create("https://github.com/realnnpg/glazed"));
 
         WButton websiteButton = buttonsContainer.add(theme.button("Website")).expandX().widget();
-        websiteButton.action = () -> Util.getPlatform().openUri("https://glazedclient.com");
+        websiteButton.action = () -> Blaze3D.openUri(URI.create("https://glazedclient.com"));
     }
 
     private void addMessage(String message) {
