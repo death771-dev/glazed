@@ -5,7 +5,7 @@ on:
   push:
     branches: [ "main", "26.3-port" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "main", "26.3-port" ]
 
 jobs:
   build:
@@ -16,7 +16,7 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
-    - name: Set up JDK 21
+    - name: Set up JDK 25
       uses: actions/setup-java@v4
       with:
         distribution: "temurin"
