@@ -5,7 +5,8 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
+import meteordevelopment.meteorclient.utils.misc.input.Input;
 
 import java.util.Random;
 
@@ -77,7 +78,7 @@ public final class SpotifyBoard {
         double mouseX = mc.mouseHandler.xpos() * screenWidth / mc.getWindow().getScreenWidth();
         double mouseY = mc.mouseHandler.ypos() * screenHeight / mc.getWindow().getScreenHeight();
 
-        boolean down = GLFW.glfwGetMouseButton(mc.getWindow().handle(), GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS;
+        boolean down = Input.isButtonPressed(InputConstants.MOUSE_BUTTON_LEFT);
 
         if (!down) {
             dragging = false;
