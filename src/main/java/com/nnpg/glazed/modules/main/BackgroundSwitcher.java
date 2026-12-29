@@ -58,6 +58,19 @@ public class BackgroundSwitcher extends Module {
     private static final Set<String> CUSTOM_EXT = Set.of("png", "jpg", "jpeg", "gif", "bmp");
     private static final Path CUSTOM_DIR = FabricLoader.getInstance().getGameDir().resolve("glazed").resolve("backgrounds");
 
+    // Android launchers can fail to present the custom panorama texture during
+    // early title-screen rendering. Keep the vanilla panorama on Android.
+    private static final boolean ANDROID_RUNTIME = isAndroidRuntime();
+
+    private static boolean isAndroidRuntime() {
+        try {
+            Class.forName("android.os.Build");
+            return true;
+        } catch (ClassNotFoundException ignored) {
+            return false;
+        }
+    }
+
     private static String cachedName = null;
     private static Identifier cachedId = null;
     private static Identifier dynamicId = null;
@@ -393,6 +406,8 @@ public class BackgroundSwitcher extends Module {
     }
 
     public static boolean draw(GuiGraphicsExtractor graphics, int screenW, int screenH) {
+        if (ANDROID_RUNTIME) return false;
+
         Modules modules = Modules.get();
         if (modules == null) return false;
         BackgroundSwitcher module = modules.get(BackgroundSwitcher.class);
