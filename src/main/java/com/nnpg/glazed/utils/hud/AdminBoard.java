@@ -6,7 +6,8 @@ import net.minecraft.client.gui.components.PlayerFaceExtractor;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.world.entity.player.PlayerSkin;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
+import meteordevelopment.meteorclient.utils.misc.input.Input;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -114,7 +115,7 @@ public final class AdminBoard {
 
         double mouseX = mc.mouseHandler.getScaledXPos(mc.getWindow());
         double mouseY = mc.mouseHandler.getScaledYPos(mc.getWindow());
-        boolean held = GLFW.glfwGetMouseButton(mc.getWindow().handle(), GLFW.GLFW_MOUSE_BUTTON_1) == GLFW.GLFW_PRESS;
+        boolean held = Input.isButtonPressed(InputConstants.MOUSE_BUTTON_LEFT);
 
         if (!held) {
             dragging = false;
