@@ -69,7 +69,7 @@ public class NoBlockInteract extends Module {
         if (mc.player == null || mc.level == null || mc.gameMode == null) return;
 
         if (event.packet instanceof ServerboundUseItemOnPacket packet) {
-            BlockPos pos = packet.getHitResult().getBlockPos();
+            BlockPos pos = packet.hitResult().getBlockPos();
             Block block = mc.level.getBlockState(pos).getBlock();
 
             if (!blockedBlocks.contains(block)) return;
@@ -77,12 +77,12 @@ public class NoBlockInteract extends Module {
             if (mc.player.getMainHandItem().getItem() == Items.ENDER_PEARL) {
                 event.cancel();
                 mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND);
-                mc.player.swing(InteractionHand.MAIN_HAND);
+                meteordevelopment.meteorclient.utils.player.SwingMode.Both.interactSwing(InteractionHand.MAIN_HAND);
             }
             else if (mc.player.getOffhandItem().getItem() == Items.ENDER_PEARL) {
                 event.cancel();
                 mc.gameMode.useItem(mc.player, InteractionHand.OFF_HAND);
-                mc.player.swing(InteractionHand.OFF_HAND);
+                meteordevelopment.meteorclient.utils.player.SwingMode.Both.interactSwing(InteractionHand.OFF_HAND);
             }
             else {
                 event.cancel();
