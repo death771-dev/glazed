@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(LivingEntity.class)
 public abstract class SwingDurationMixin {
 
-    @ModifyReturnValue(method = "getCurrentSwingDuration", at = @At("RETURN"))
+    @ModifyReturnValue(method = "getModifiedSwingDuration", at = @At("RETURN"))
     private int glazed$modifySwingDuration(int original) {
         if (!((Object) this instanceof LocalPlayer)) return original;
         if (SwingSpeed.INSTANCE == null || !SwingSpeed.INSTANCE.isActive()) return original;
