@@ -254,7 +254,7 @@ public class AntiVanish extends Module {
         if (packet instanceof ServerboundUseItemOnPacket useOn) {
             lastLocalActionMs = System.currentTimeMillis();
 
-            BlockHitResult hitResult = useOn.getHitResult();
+            BlockHitResult hitResult = useOn.hitResult();
             if (hitResult != null && hitResult.getBlockPos() != null) {
                 long until = System.currentTimeMillis() + SELF_PLACE_TTL_MS;
                 BlockPos hit = hitResult.getBlockPos();
@@ -264,7 +264,7 @@ public class AntiVanish extends Module {
                 selfPlacedBlocks.put(adjacent.asLong(), until);
 
                 String itemPath = "";
-                if (mc.player != null && useOn.getHand() != null) {
+                if (mc.player != null && useOn.hand() != null) {
                     Identifier itemId = BuiltInRegistries.ITEM.getKey(mc.player.getItemInHand(useOn.getHand()).getItem());
                     itemPath = AntiVanishHeuristics.path(itemId == null ? "" : itemId.toString());
                 }
@@ -278,7 +278,7 @@ public class AntiVanish extends Module {
         if (packet instanceof ServerboundPlayerActionPacket
                 || packet instanceof ServerboundUseItemPacket
                 || packet instanceof ServerboundInteractPacket
-                || packet instanceof ServerboundSwingPacket) {
+                || packet instanceof ServerboundPunchPacket) {
             lastLocalActionMs = System.currentTimeMillis();
         }
     }
@@ -358,8 +358,8 @@ public class AntiVanish extends Module {
         } else if (packet instanceof ClientboundSoundEntityPacket sound) {
             observations.offer(Observation.entitySound(sound.getId(), soundId(sound.getSound().value().location())));
         } else if (packet instanceof ClientboundLevelParticlesPacket particles) {
-            Identifier id = BuiltInRegistries.PARTICLE_TYPE.getKey(particles.getParticle().getType());
-            observations.offer(Observation.position(ObservationType.PARTICLE, particles.getX(), particles.getY(), particles.getZ(), id == null ? "" : id.toString()));
+            Identifier id = BuiltInRegistries.PARTICLE_TYPE.getKey(particles.particle().getType());
+            observations.offer(Observation.position(ObservationType.PARTICLE, particles.x(), particles.y(), particles.z(), id == null ? "" : id.toString()));
         } else if (packet instanceof ClientboundSoundPacket sound) {
             observations.offer(Observation.position(ObservationType.POSITIONAL_SOUND, sound.getX(), sound.getY(), sound.getZ(), soundId(sound.getSound().value().location())));
         }
