@@ -5,7 +5,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.renderer.RenderPipelines;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
+import meteordevelopment.meteorclient.utils.misc.input.Input;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -142,7 +143,7 @@ public final class StaffPanel {
         double windowScale = mc.getWindow().getGuiScale();
         double mouseX = mc.mouseHandler.xpos() / windowScale;
         double mouseY = mc.mouseHandler.ypos() / windowScale;
-        boolean mouseDown = GLFW.glfwGetMouseButton(mc.getWindow().handle(), GLFW.GLFW_MOUSE_BUTTON_1) == GLFW.GLFW_PRESS;
+        boolean mouseDown = Input.isButtonPressed(InputConstants.MOUSE_BUTTON_LEFT);
         boolean overHeader = mouseX >= x && mouseX < x + panelW && mouseY >= y && mouseY < y + headerH;
 
         if (mouseDown && overHeader && !dragging) {
