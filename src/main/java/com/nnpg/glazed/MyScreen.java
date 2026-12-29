@@ -8,7 +8,7 @@ import meteordevelopment.meteorclient.gui.widgets.pressable.WButton;
 import meteordevelopment.meteorclient.utils.network.Http;
 import meteordevelopment.meteorclient.utils.network.MeteorExecutor;
 import net.minecraft.client.Minecraft;
-import com.mojang.blaze3d.platform.Blaze3D;
+import com.mojang.blaze3d.Blaze3D;
 import java.net.URI;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
