@@ -293,7 +293,7 @@ public class CrystalMacro extends Module {
         if (lootNearby(entity.blockPosition())) return;
 
         mc.gameMode.attack(mc.player, entity);
-        mc.player.swing(InteractionHand.MAIN_HAND);
+        meteordevelopment.meteorclient.utils.player.SwingMode.Both.attackSwing(InteractionHand.MAIN_HAND);
 
         breakDelayCounter = nextBreakDelay;
         rollBreakDelay();
