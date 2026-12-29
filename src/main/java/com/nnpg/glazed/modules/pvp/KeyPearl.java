@@ -75,7 +75,7 @@ public class KeyPearl extends Module {
 
             if (mc.player.getMainHandItem().getItem() == Items.ENDER_PEARL) {
                 mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND);
-                mc.player.swing(InteractionHand.MAIN_HAND);
+                meteordevelopment.meteorclient.utils.player.SwingMode.Both.attackSwing(InteractionHand.MAIN_HAND);
             }
 
             if (switchBack.get()) {
