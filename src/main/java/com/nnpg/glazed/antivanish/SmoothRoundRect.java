@@ -1,8 +1,6 @@
 package com.nnpg.glazed.antivanish;
 
 import com.mojang.blaze3d.platform.NativeImage;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.textures.FilterMode;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -135,7 +133,6 @@ public final class SmoothRoundRect {
     private static final class LinearDynamicTexture extends DynamicTexture {
         private LinearDynamicTexture(Supplier<String> name, NativeImage image) {
             super(name, image);
-            this.sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
         }
     }
 
