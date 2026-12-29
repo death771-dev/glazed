@@ -62,7 +62,7 @@ public final class BlockUtil {
 
         final InteractionResult result = mc.gameMode.useItemOn(mc.player, InteractionHand.MAIN_HAND, blockHitResult);
         if (result.consumesAction() && shouldSwingHand) {
-            mc.player.swing(InteractionHand.MAIN_HAND);
+            meteordevelopment.meteorclient.utils.player.SwingMode.Both.interactSwing(InteractionHand.MAIN_HAND);
         }
     }
 }
