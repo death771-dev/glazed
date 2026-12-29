@@ -66,7 +66,7 @@ public class AutoPearlChain extends Module {
             prevSlot = mc.player.getInventory().getSelectedSlot();
             mc.player.getInventory().setSelectedSlot(pearlSlot);
             mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND);
-            mc.player.swing(InteractionHand.MAIN_HAND);
+            meteordevelopment.meteorclient.utils.player.SwingMode.Both.attackSwing(InteractionHand.MAIN_HAND);
 
             waitingForTeleport = true;
             switchCooldown = 0;
