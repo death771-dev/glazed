@@ -86,7 +86,7 @@ public class NoBlockInteract extends Module {
             }
             else {
                 event.cancel();
-                mc.player.swing(InteractionHand.MAIN_HAND);
+                meteordevelopment.meteorclient.utils.player.SwingMode.Both.interactSwing(InteractionHand.MAIN_HAND);
             }
         }
     }
