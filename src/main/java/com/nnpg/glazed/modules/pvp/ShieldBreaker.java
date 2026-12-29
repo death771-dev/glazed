@@ -249,7 +249,7 @@ public class ShieldBreaker extends Module {
                 long currentTime = System.currentTimeMillis();
                 if (currentTime - lastBreakAttempt > 150) {
                     mc.gameMode.attack(mc.player, targetPlayer);
-                    mc.player.swing(InteractionHand.MAIN_HAND);
+                    meteordevelopment.meteorclient.utils.player.SwingMode.Both.attackSwing(InteractionHand.MAIN_HAND);
                     lastBreakAttempt = currentTime;
                     shieldBroken = true;
                     
@@ -272,7 +272,7 @@ public class ShieldBreaker extends Module {
                     
                     if (targetPlayer != null && !targetPlayer.isRemoved() && mc.player.distanceTo(targetPlayer) <= range.get()) {
                         mc.gameMode.attack(mc.player, targetPlayer);
-                        mc.player.swing(InteractionHand.MAIN_HAND);
+                        meteordevelopment.meteorclient.utils.player.SwingMode.Both.attackSwing(InteractionHand.MAIN_HAND);
                         if (chatInfo.get()) info("Attacking with original weapon!");
                     }
                     resetState();
@@ -315,7 +315,7 @@ public class ShieldBreaker extends Module {
             if (killSwitch.get()) {
                 if (targetPlayer != null && !targetPlayer.isRemoved()) {
                     mc.gameMode.attack(mc.player, targetPlayer);
-                    mc.player.swing(InteractionHand.MAIN_HAND);
+                    meteordevelopment.meteorclient.utils.player.SwingMode.Both.attackSwing(InteractionHand.MAIN_HAND);
                     
                     if (chatInfo.get()) info("Kill attack executed!");
                 }
