@@ -23,7 +23,6 @@ import meteordevelopment.orbit.EventHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.ClientboundDisconnectPacket;
-import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
@@ -198,15 +197,6 @@ public class RTPEndBaseFinder extends Module {
         }
     }
 
-
-    private boolean angleCheck(EnderMan entity) {
-        Vec3 vec3d = mc.player.getViewVector(1.0F).normalize();
-        Vec3 vec3d2 = new Vec3(entity.getX() - mc.player.getX(), entity.getEyeY() - mc.player.getEyeY(), entity.getZ() - mc.player.getZ());
-        double d = vec3d2.length();
-        vec3d2 = vec3d2.normalize();
-        double e = vec3d.dot(vec3d2);
-        return e > 1.0D - 0.025D / d;
-    }
 
     @EventHandler
     private void onChunkData(ChunkDataEvent event) {
