@@ -21,13 +21,12 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
-import org.lwjgl.PointerBuffer;
-import org.lwjgl.system.MemoryStack;
-import org.lwjgl.util.tinyfd.TinyFileDialogs;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import javax.imageio.ImageIO;
+import javax.swing.JFileChooser;
+import javax.swing.filechooser.FileNameExtensionFilter;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -209,35 +208,24 @@ public class BackgroundSwitcher extends Module {
     }
 
     private void chooseAndImport() {
-        String picked;
-        try (MemoryStack stack = MemoryStack.stackPush()) {
-            String[] patterns = {"*.png", "*.jpg", "*.jpeg", "*.gif", "*.bmp"};
-            PointerBuffer filters = stack.mallocPointer(patterns.length);
-            for (String pattern : patterns) filters.put(stack.UTF8(pattern));
-            filters.flip();
+        try {
+            JFileChooser chooser = new JFileChooser();
+            chooser.setDialogTitle("Choose a background to import");
+            chooser.setFileFilter(new FileNameExtensionFilter("Images (png, jpg, gif, bmp)", "png", "jpg", "jpeg", "gif", "bmp"));
 
             Path home = Path.of(System.getProperty("user.home", ""));
-            Path start = home;
             for (Path candidate : new Path[]{home.resolve("Pictures"), home.resolve("OneDrive").resolve("Pictures")}) {
                 if (Files.isDirectory(candidate)) {
-                    start = candidate;
+                    chooser.setCurrentDirectory(candidate.toFile());
                     break;
                 }
             }
-            String startPath = start.toString() + java.io.File.separator;
 
-            picked = TinyFileDialogs.tinyfd_openFileDialog("Choose a background to import", startPath, filters, "Images (png, jpg, gif, bmp)", false);
+            if (chooser.showOpenDialog(null) != JFileChooser.APPROVE_OPTION) return;
+            importPicture(chooser.getSelectedFile().toPath());
         } catch (LinkageError | RuntimeException e) {
             LOG.warn("File picker unavailable", e);
             error("The file picker is not available here. Paste the path into the import-background box instead.");
-            return;
-        }
-
-        if (picked == null || picked.isBlank()) return;
-        try {
-            importPicture(Path.of(picked));
-        } catch (InvalidPathException e) {
-            error("That is not a valid path.");
         }
     }
 
